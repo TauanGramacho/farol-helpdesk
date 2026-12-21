@@ -1,0 +1,22 @@
+{
+  "name": "farol",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/api dev",
+    "web": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "test": "bun test",
+    "migrar": "bun --env-file=.env apps/api/src/migrar.ts",
+    "verificar": "bun run check && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}
